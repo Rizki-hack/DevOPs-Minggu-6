@@ -91,6 +91,9 @@ jobs:
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: .
     steps:
       - name: Unduh laporan test
         continue-on-error: true
