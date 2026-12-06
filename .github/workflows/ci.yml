@@ -3,11 +3,19 @@ name: CI
 on:
   push:
     branches: [main]
+    tags: ["v*"]
+    paths-ignore: ["**.md", "minggu-01/app-sentra/docs/**", "docs/**"]
   pull_request:
     branches: [main]
+    paths-ignore: ["**.md", "minggu-01/app-sentra/docs/**", "docs/**"]
+  workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 defaults:
   run:
