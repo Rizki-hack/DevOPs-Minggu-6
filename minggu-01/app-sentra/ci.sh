@@ -7,7 +7,7 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
 
 IMAGE="${IMAGE:-sentra}"
-TAG="${TAG:-$(git rev-parse --short HEAD 2>/dev/null || echo dev)}"
+TAG="${TAG:-$(git rev-parse --short=7 HEAD 2>/dev/null || echo dev)}"
 PORT_UJI="${PORT_UJI:-18080}"
 NAMA_UJI="sentra-ci-$$"
 RINGKASAN=()
